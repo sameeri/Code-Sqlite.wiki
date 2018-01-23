@@ -173,3 +173,14 @@ It runs the binary file `./node_modules/.bin/pegjs` with some arguments.
 ```sh
 ./node_modules/.bin/pegjs -o pegjs-parser.js sql.pegjs
 ```
+
+
+### The sql.pegjs file
+
+* https://github.com/godmodelabs/flora-sql-parser/blob/master/sql.pegjs is the grammar file that is used to generate the parser.
+
+* This parser is based off Alibaba's [nquery](https://github.com/alibaba/nquery) and is an extract from it's grammar https://github.com/alibaba/nquery/tree/master/peg
+
+* Given this grammar file, `pegjs` generates a parser.
+
+
