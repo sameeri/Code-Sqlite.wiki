@@ -10,6 +10,14 @@ So we want to build our own docs. :)
 
 Lets get started.
 
+### About 
+
+This page discusses flora-sql-parser and how it is built. 
+
+We shall progressively add usage docs. By observing the various use cases.
+
+This is important as we shall know what queries we make, why we make them and that enables us to switch our tools if we want to, in the future.
+
 ### Init
 
 ```sh
