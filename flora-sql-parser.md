@@ -3,7 +3,10 @@ Saibaba Vinayakaya Namaha! Saraswati devi
 ### Objective
 
 We use `flora-sql-parser` in our project. But, it does not have any documentation to it, which is very sad.
-So we want to build our own docs.
+
+So we want to build our own docs. :)
+
+Lets get started.
 
 ### Init
 
@@ -65,6 +68,12 @@ Let's step back and log the `Parser` and it's instance methods.
 
 
 ```js
+const Parser = require("flora-sql-parser").Parser;
+const parser = new Parser();
+const ast = parser.parse("SELECT * FROM t");
+
+console.log('The Parser', Parser);
+console.log('Parser instance', parser);
 
 ```
 
@@ -88,13 +97,20 @@ The parse method takes in `sql` and it returns the output of a `parseFn(sql)`.
 
 Cool.
 
-At this point of time, it makes sense to go ahead and observe the contents of the [flora-sql-parser]() project and see what's inside and how it is written.
-
-
 ### flora-sql-parser in depth
+
+At this point of time, it makes sense to go ahead and observe the contents of the [flora-sql-parser](https://github.com/godmodelabs/flora-sql-parser) project and see what's inside and how it is written.
 
 After digging around inside the project, i have quickly made notes, so that anyone can follow trail.
 
 
+#### Background
+
+* The organization that is responsible for this project is (https://github.com/godmodelabs)
+* The project is a part of an ecosystem. Thus there are other projects such as flora, flora-sql-parser, flora-elasticsearch, flora-mongodb, flora-auth-jwt, flora-ql, flora-ql-compile, flora-csv, flora-cluster, flora-errors etc.
+* [flora](https://github.com/godmodelabs/flora) is the root and acronyms for FLexible Open Rest Api. It is a tool to quickly build REST apis. The other projects support the root project.
 
 
+#### Internals
+
+* Firstly we can quickly observe the 
