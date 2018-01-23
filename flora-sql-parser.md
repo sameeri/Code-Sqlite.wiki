@@ -107,13 +107,16 @@ After digging around inside the project, i have quickly made notes, so that anyo
 #### Background
 
 * The organization that is responsible for this project is (https://github.com/godmodelabs)
-* The project is a part of an ecosystem. Thus there are other projects such as flora, flora-sql-parser, flora-elasticsearch, flora-mongodb, flora-auth-jwt, flora-ql, flora-ql-compile, flora-csv, flora-cluster, flora-errors etc.
+* The project is a part of an ecosystem. 
 * [flora](https://github.com/godmodelabs/flora) is the root and acronyms for FLexible Open Rest Api. It is a tool to quickly build REST apis. The other projects support the root project.
-
+* Thus there are other projects such as flora, flora-sql-parser, flora-elasticsearch, flora-mongodb, flora-auth-jwt, flora-ql, flora-ql-compile, flora-csv, flora-cluster, flora-errors etc.
 
 #### Internals
 
 * Firstly we can quickly observe the [package.json](https://github.com/godmodelabs/flora-sql-parser/blob/master/package.json) to understand the flora-sql-parser library's dependencies and build process.
+
+###### Dependencies
+
 * There are 3 major dependencies. 
 
 ```json
@@ -124,3 +127,49 @@ After digging around inside the project, i have quickly made notes, so that anyo
   },
 ```
 
+###### Scripts
+
+```json
+  "scripts": {
+    "install": "./node_modules/.bin/pegjs -o pegjs-parser.js sql.pegjs",
+    "test": "./node_modules/.bin/grunt test",
+    "lint": "grunt lint"
+  },
+```
+
+There are three tasks associated with this project. 
+
+* A `lint` task
+* A `test` task
+* An `install` task
+
+### What is pegjs?
+
+* [pegjs](https://pegjs.org/) is a parser generator library.
+
+> Given a grammar file, pegjs generates a parser.
+
+There are multiple ways we can use `pegjs`.
+
+* We can install it as a dependency using npm and require it our code.
+
+```js
+var peg = require("pegjs");
+var parser = peg.generate("start = ('a' / 'b')+");
+```
+
+* We can run it at the command line.
+
+```sh
+$ pegjs -o arithmetics-parser.js arithmetics.pegjs
+```
+
+Now back to our tool,
+
+The install task for flora-sql-parser uses the second approach.
+
+It runs the binary file `./node_modules/.bin/pegjs` with some arguments.
+
+```sh
+./node_modules/.bin/pegjs -o pegjs-parser.js sql.pegjs
+```
