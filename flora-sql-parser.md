@@ -113,4 +113,14 @@ After digging around inside the project, i have quickly made notes, so that anyo
 
 #### Internals
 
-* Firstly we can quickly observe the 
+* Firstly we can quickly observe the [package.json](https://github.com/godmodelabs/flora-sql-parser/blob/master/package.json) to understand the flora-sql-parser library's dependencies and build process.
+* There are 3 major dependencies. 
+
+```json
+  "dependencies": {
+    "flora-errors": "^0.7.0",
+    "has": "^1.0.1",
+    "pegjs": "^0.10.0"
+  },
+```
+
