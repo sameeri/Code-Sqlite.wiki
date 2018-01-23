@@ -77,3 +77,24 @@ The Parser class Parser {
 }
 Parser instance Parser {}
 ```
+
+Okay! That is interesting.  
+
+We now understand that the `Parser` is a simple class.
+
+It has one method. `parse`.
+
+The parse method takes in `sql` and it returns the output of a `parseFn(sql)`.
+
+Cool.
+
+At this point of time, it makes sense to go ahead and observe the contents of the [flora-sql-parser]() project and see what's inside and how it is written.
+
+
+### flora-sql-parser in depth
+
+After digging around inside the project, i have quickly made notes, so that anyone can follow trail.
+
+
+
+
