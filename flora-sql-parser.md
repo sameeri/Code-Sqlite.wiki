@@ -2,7 +2,9 @@ Saibaba Vinayakaya Namaha! Saraswati devi
 
 ### Objective
 
-We use `flora-sql-parser` in our project. But, it does not have any documentation to it, which is very sad.
+We use `flora-sql-parser` in our project. 
+
+But, it does not have any documentation to it, which is very sad.
 
 So we want to build our own docs. :)
 
