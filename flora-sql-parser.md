@@ -184,3 +184,37 @@ It runs the binary file `./node_modules/.bin/pegjs` with some arguments.
 * Given this grammar file, `pegjs` generates a parser.
 
 
+### The codebase
+
+
+The project has the following files.
+
+* [index.js](https://github.com/godmodelabs/flora-sql-parser/blob/master/index.js)
+
+The index file just exports the parser and utilities.
+
+```js
+'use strict';
+
+const Parser = require('./lib/parser');
+const util = require('./lib/util');
+
+module.exports = { Parser, util };
+
+```
+
+* [lib/parser.js](https://github.com/godmodelabs/flora-sql-parser/blob/master/lib/parser.js)
+
+```js
+'use strict';
+
+const parseFn = require('./../pegjs-parser').parse;
+
+class Parser {
+    parse(sql) {
+        return parseFn(sql);
+    }
+}
+
+module.exports = Parser;
+```
