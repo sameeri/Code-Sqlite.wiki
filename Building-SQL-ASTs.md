@@ -54,9 +54,14 @@ Going back to our `flora-sql-parser` tool, it
 * parses it.
 * and produces an AST.
 
+
+##### SQL
+
 ```sql
 SELECT EmployeeName from Employee
 ```
+
+##### Parser
 
 ```js
 const util = require('util');
@@ -67,6 +72,8 @@ const ast = parser.parse("SELECT EmployeeName FROM Employee");
 
 console.log(util.inspect(ast, false, null));
 ```
+
+##### AST
 
 ```js
 { type: 'select',
