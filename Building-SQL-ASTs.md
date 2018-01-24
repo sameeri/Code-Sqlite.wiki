@@ -142,6 +142,10 @@ console.log(util.inspect(ast, false, null));
 
 ### So why the ASTs? Why should i care?
 
+Let us say we are writing a program.
+
+Inside our program, we need to talk to a SQL store.
+
 It is easy for us to compose simple queries.
 
 For example, our queries 1 and 2 were so simple.
@@ -163,4 +167,8 @@ then that would be awesome.
 The ASTs are just to help us with that.
 
 We could build the AST up and the parser can build the query for us.
+
+But now, we have an even bigger challenge on our plates.
+
+How should we build the AST?
 
