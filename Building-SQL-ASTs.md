@@ -56,6 +56,7 @@ Going back to our `flora-sql-parser` tool, it
 
 Let's observe some queries.
 
+##### Query 1
 
 ```gerkhin
 Given I have a table called Employee
@@ -96,3 +97,45 @@ console.log(util.inspect(ast, false, null));
   orderby: null,
   limit: null }
 ```
+
+
+##### Query 2
+
+```gerkhin
+Given I have a table called Students
+And I want all its data
+```
+
+##### SQL
+
+```sql
+SELECT * FROM from Students
+```
+
+##### Parser
+
+```js
+const util = require('util');
+
+const Parser = require("flora-sql-parser").Parser;
+const parser = new Parser();
+const ast = parser.parse("SELECT EmployeeName FROM Employee");
+
+console.log(util.inspect(ast, false, null));
+```
+
+##### AST
+
+```js
+{ type: 'select',
+  options: null,
+  distinct: null,
+  columns: '*',
+  from: [ { db: null, table: 'Students', as: null } ],
+  where: null,
+  groupby: null,
+  having: null,
+  orderby: null,
+  limit: null }
+```
+
