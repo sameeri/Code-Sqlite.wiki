@@ -48,13 +48,37 @@ Most static analysis tools work with ASTs.
 
 ### Sql to AST
 
-Going back to our `flora-sql-parser` tool, it takes in SQL Code as a string and produces an AST.
+Going back to our `flora-sql-parser` tool, it
+
+* takes in SQL Code as a string
+* parses it.
+* and produces an AST.
 
 ```sql
 SELECT EmployeeName from Employee
 ```
 
+```js
+const util = require('util');
+
+const Parser = require("flora-sql-parser").Parser;
+const parser = new Parser();
+const ast = parser.parse("SELECT EmployeeName FROM Employee");
+
+console.log(util.inspect(ast, false, null));
+```
 
 ```json
-
+{ type: 'select',
+  options: null,
+  distinct: null,
+  columns:
+   [ { expr: { type: 'column_ref', table: null, column: 'EmployeeName' },
+       as: null } ],
+  from: [ { db: null, table: 'Employee', as: null } ],
+  where: null,
+  groupby: null,
+  having: null,
+  orderby: null,
+  limit: null }
 ```
