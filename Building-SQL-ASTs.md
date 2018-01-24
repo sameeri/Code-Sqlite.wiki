@@ -6,7 +6,7 @@ An [AST](https://en.wikipedia.org/wiki/Abstract_syntax_tree) is an acronym for a
 
 Before we understand what an AST is - we need to understand what code is.
 
-#### Well, What is Code?
+#### Well, what is code?
 
 All code is - is a bunch of characters.
 
