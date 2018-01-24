@@ -6,6 +6,8 @@ An [AST](https://en.wikipedia.org/wiki/Abstract_syntax_tree) is an acronym for a
 
 Before we understand what an AST is - we need to understand what code is.
 
+#### Well, What is Code?
+
 All code is - is a bunch of characters.
 
 You and I as developers, type in a bunch of characters in to a file and say - this is my code. Its beautiful.
@@ -22,6 +24,8 @@ And you build an application.
 
 All the application's code resides in a set of files.
 
+#### Code is data
+
 From the eyes of the compiler, code is just data.
 
 We send code files to a compiler as input.
@@ -34,12 +38,23 @@ An AST is the representation of code in a structured format.
 
 The compiler "parses" the code into this format.
 
-Technically, the component of the compiler that does this "parsing" is called the parser.
+Technically, the component of the compiler that does this "parsing" is called the `parser`.
 
 AST is just a data structure.
 
-Given a structured format, the compiler can do many things 
+Given such a data structure, any tool can work with this data structure.
 
-### Why should I care?
+Most static analysis tools work with ASTs.
 
-###
+### Sql to AST
+
+Going back to our `flora-sql-parser` tool, it takes in SQL Code as a string and produces an AST.
+
+```sql
+SELECT EmployeeName from Employee
+```
+
+
+```json
+
+```
