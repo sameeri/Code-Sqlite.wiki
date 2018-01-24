@@ -68,7 +68,7 @@ const ast = parser.parse("SELECT EmployeeName FROM Employee");
 console.log(util.inspect(ast, false, null));
 ```
 
-```json
+```js
 { type: 'select',
   options: null,
   distinct: null,
