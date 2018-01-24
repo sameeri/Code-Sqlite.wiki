@@ -54,6 +54,13 @@ Going back to our `flora-sql-parser` tool, it
 * parses it.
 * and produces an AST.
 
+Let's observe some queries.
+
+
+```gerkhin
+Given I have a table called Employee
+And I want the column EmployeeName
+```
 
 ##### SQL
 
