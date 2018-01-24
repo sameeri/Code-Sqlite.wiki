@@ -139,3 +139,28 @@ console.log(util.inspect(ast, false, null));
   limit: null }
 ```
 
+
+### So why the ASTs? Why should i care?
+
+It is easy for us to compose simple queries.
+
+For example, our queries 1 and 2 were so simple.
+
+Just a select here and a select there.
+
+But let us say that if a table has a 100 columns.
+And we want `where` clauses, `group by`'s and `order by`'s,
+And let's say we have a bunch of such tables whose columns are all different.
+And we can only know what type of query we have to run at runtime.
+
+Suddenly everything is real complicated.
+
+Building all those queries as strings would be super complicated and error prone.
+
+Instead if we could just build an object and let someone else take care of - building the query part,
+then that would be awesome.
+
+The ASTs are just to help us with that.
+
+We could build the AST up and the parser can build the query for us.
+
